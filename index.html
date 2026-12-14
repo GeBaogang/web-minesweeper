@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="轻松上手的网页版经典扫雷游戏。选择难度，找出所有地雷，享受一局清爽的脑力挑战。">
+    <title>扫雷 · 找到所有安全格</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <a class="brand" href="./" aria-label="扫雷游戏首页">
+          <span class="brand-icon" aria-hidden="true">✹</span>
+          <span>扫雷<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-note">经典益智 · 随时来一局</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> 安静思考，步步为营</p>
+        <h1 id="page-title">找到所有安全格</h1>
+        <p class="intro-copy">根据数字推理地雷的位置。小心一点，你一定可以！</p>
+      </section>
+
+      <section class="game-card" aria-label="扫雷游戏">
+        <div class="game-controls">
+          <fieldset class="difficulty-picker">
+            <legend>选择难度</legend>
+            <div class="difficulty-options">
+              <button class="difficulty-button" type="button" data-difficulty="easy" aria-pressed="true">
+                <span class="difficulty-name">初级</span>
+                <span class="difficulty-details">9 × 9</span>
+              </button>
+              <button class="difficulty-button" type="button" data-difficulty="medium" aria-pressed="false">
+                <span class="difficulty-name">中级</span>
+                <span class="difficulty-details">16 × 16</span>
+              </button>
+              <button class="difficulty-button" type="button" data-difficulty="expert" aria-pressed="false">
+                <span class="difficulty-name">高级</span>
+                <span class="difficulty-details">16 × 30</span>
+              </button>
+            </div>
+          </fieldset>
+          <button class="restart-button" id="restart-button" type="button">
+            <span aria-hidden="true">↻</span>
+            <span>重新开始</span>
+          </button>
+        </div>
+
+        <div class="game-status-row">
+          <div class="stat-card">
+            <span class="stat-label">剩余地雷</span>
+            <span class="stat-value" id="mine-count">010</span>
+          </div>
+          <div class="face-status" id="face-status" aria-hidden="true">🙂</div>
+          <div class="stat-card stat-card-time">
+            <span class="stat-label">用时</span>
+            <span class="stat-value" id="timer" aria-label="用时 0 分 0 秒">000</span>
+          </div>
+        </div>
+
+        <p class="live-message" id="game-message" role="status" aria-live="polite">
+          点击任意方格开始，首次点击及周围都安全。
+        </p>
+
+        <div class="board-scroll">
+          <div class="board-frame">
+            <div class="game-board" id="game-board" role="grid" aria-label="扫雷棋盘"></div>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <button class="flag-mode-button" id="flag-mode-button" type="button" aria-pressed="false">
+            <span aria-hidden="true">⚑</span>
+            <span>旗帜模式</span>
+            <span class="toggle-hint" id="flag-mode-hint">关闭</span>
+          </button>
+          <p class="game-hint">
+            点方格翻开 · 右键插旗 · 首击安全
+            <span class="keyboard-hint">键盘：方向键移动，回车翻开，F 插旗</span>
+          </p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>一局接一局，慢慢来就好。</span>
+        <span class="footer-sparkle" aria-hidden="true">✦</span>
+      </footer>
+    </main>
+  </body>
+</html>
