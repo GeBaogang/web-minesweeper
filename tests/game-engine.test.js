@@ -28,13 +28,13 @@ test("flags update the remaining count and prevent a cell from being revealed", 
 });
 
 test("revealing a mine ends the game and later actions are ignored", () => {
-  const game = new MinesweeperGame({ rows: 4, columns: 4, mines: 1, random: () => 0.999 });
+  const game = new MinesweeperGame({ rows: 9, columns: 9, mines: 71, random: () => 0 });
 
-  game.reveal(0);
-  assert.equal(game.getCell(15).mine, true);
-  assert.equal(game.reveal(15), true);
+  game.reveal(40);
+  assert.equal(game.getCell(0).mine, true);
+  assert.equal(game.reveal(0), true);
   assert.equal(game.lost, true);
-  assert.equal(game.getCell(15).revealed, true);
+  assert.equal(game.getCell(0).revealed, true);
   assert.equal(game.reveal(1), false);
   assert.equal(game.toggleFlag(1), false);
 });
