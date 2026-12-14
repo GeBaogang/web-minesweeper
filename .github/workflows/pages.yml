@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - gebaogang-minesweeper-web-game
   workflow_dispatch:
 
 permissions:
